@@ -41,22 +41,22 @@ tracking:
   experiment_name: mp218-delay
   best_run_id: 681fbb0cc6dd460180f682cca94884cd        # the MLflow run id of your v1 model
   registered_model_name: mp218-delay-model
-  champion_version: 1
+  champion_version: 2
 
 monitoring:
-  psi:                     # cleaned train.csv vs later.csv, 10 bins
-    route_km: null
-    stops: null
-    passengers: null
-    hour: null
-    temp_c: null
-    driver_exp_yr: null
-  most_drifted_feature: null
-  mae_by_group:            # v1 on later.csv, per value of depot_zone
-    'North': null
-    'South': null
-    'East': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+  psi:
+    route_km: 0.017
+    stops: 0.0487
+    passengers: 5.5942
+    hour: 0.0134
+    temp_c: 0.0702
+    driver_exp_yr: 0.0527
+  most_drifted_feature: passengers
+  mae_by_group:
+    'North': 11.1994
+    'South': 2.5495
+    'East': 1.872
+  worst_served_group: North
+  mae_v1_on_check: 7.1754
+  mae_v2_on_check: 4.6126 
+  decision: promote       # promote or keep
